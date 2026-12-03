@@ -686,7 +686,7 @@ class MainActivity : ComponentActivity() {
     private fun changeMode(m: Mode) {
         if (!::cam.isInitialized || cam.isRecording || cam.mode == m) return
         cam.lowLatency = stackSpec(m) != null
-        cam.setMode(m)
+        cam.switchMode(m)
         shutter.video = m == Mode.VIDEO
         if (m == Mode.PRO) showPanel(Panel.PRO)
         else if (panel == Panel.PRO) showPanel(Panel.FILTERS)

@@ -361,7 +361,7 @@ class CameraController(
         bind()
     }
 
-    fun setMode(m: Mode) {
+    fun switchMode(m: Mode) {
         if (recording != null) return
         mode = m
         if (m != Mode.PRO) manual = Manual(awbMode = null)
