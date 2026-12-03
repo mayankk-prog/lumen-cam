@@ -537,8 +537,8 @@ class CameraController(
             } catch (t: Throwable) {
                 return false
             }
-            val tAuto = ex.getAttributeDouble(android.media.ExifInterface.TAG_EXPOSURE_TIME, 0.0)
-            val isoAuto = ex.getAttributeInt(android.media.ExifInterface.TAG_PHOTOGRAPHIC_SENSITIVITY, 0)
+            val tAuto = ex.getAttributeDouble("ExposureTime", 0.0)
+            val isoAuto = ex.getAttributeInt("ISOSpeedRatings", 0)
             if (tAuto <= 0.0 || isoAuto <= 0) return false
             val info = Camera2CameraInfo.from(cam.cameraInfo)
             val tr = info.getCameraCharacteristic(CameraCharacteristics.SENSOR_INFO_EXPOSURE_TIME_RANGE) ?: return false
@@ -690,7 +690,7 @@ class CameraController(
 
     private fun isoOf(jpeg: ByteArray): Int = try {
         android.media.ExifInterface(java.io.ByteArrayInputStream(jpeg))
-            .getAttributeInt(android.media.ExifInterface.TAG_PHOTOGRAPHIC_SENSITIVITY, 0)
+            .getAttributeInt("ISOSpeedRatings", 0)
     } catch (t: Throwable) {
         0
     }
@@ -704,7 +704,7 @@ class CameraController(
     /** Auto frame count from the first frame's ISO: bright scene -> few frames, dark scene -> many. */
     private fun framesForScene(jpeg: ByteArray): Int = try {
         val ex = android.media.ExifInterface(java.io.ByteArrayInputStream(jpeg))
-        val iso = ex.getAttributeInt(android.media.ExifInterface.TAG_PHOTOGRAPHIC_SENSITIVITY, 0)
+        val iso = ex.getAttributeInt("ISOSpeedRatings", 0)
         when {
             iso <= 0 -> 4
             iso <= 125 -> 3
